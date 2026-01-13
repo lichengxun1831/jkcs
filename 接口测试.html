@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>免登测试</title>
+  <script src="https://ydpt.hetobacco.com:7730/portal-hh/sinoware.min.js"></script>
+</head>
+<body>
+<h2>单点登录测试</h2>
+<script>
+  var agentId = "4054353814";
+
+  sinoware.ready({
+    agentId: agentId,
+    onSuccess: function () {
+
+      sinoware.runtime.permission.requestAuthCode({
+        onSuccess: function () {
+
+          sinoware.runtime.getAccountInfo({
+            agentId: agentId,
+            onSuccess: function (data) {
+              alert("免登成功：" + JSON.stringify(data));
+            },
+            onFail: function (err) {
+              alert("获取用户信息失败：" + JSON.stringify(err));
+            }
+          });
+
+        },
+        onFail: function (err) {
+          alert("免登失败：" + JSON.stringify(err));
+        }
+      });
+
+    },
+    onFail: function (err) {
+      alert("sinoware.ready失败：" + JSON.stringify(err));
+    }
+  });
+</script>
+</body>
+</html>
